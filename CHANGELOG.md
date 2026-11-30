@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0-beta.8 - 2026-11-30
+
+- Merge the 13 template language documentation skills (bash, batch, cmd, csharp, css, html, javascript, json, lua, python, typescript, xml, yaml) into one `language-docs` skill with the language as its parameter. A single description names every language, so 12 near-identical trigger descriptions leave the context. Each language keeps its scope, typical request, `references/<language>.md` notes (byte-identical) and icon. `assets/language-docs-consolidation.json` records each former skill, and `Tests/Test-LanguageDocsContracts.ps1` proves the scopes, prompts, notes, icons and catalog routing survived and that no skill still names a removed one. `powershell-docs`, `sql-docs`, `toc-docs`, `microsoft-dism-docs`, `microsoft-update-docs` and `ollama-docs` have their own content and stay separate.
+
 ## 0.9.0-beta.7 - 2026-11-20
 
 - Give each language documentation skill (bash, batch, cmd, csharp, css, html, javascript, json, lua, python, sql, toc, typescript, xml, yaml) its own `references/notes.md`: how to identify the version that applies, further primary sources, pitfalls that change behavior, and checks that do not run the code. The skills keep the shared workflow and catalog seed and stay research-only.
