@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0-beta.9 - 2026-11-30
+
+- Add contract tests for the four scripts that had none. `Test-ProjectInventoryContracts.ps1` covers technology detection, the excluded folders, the depth limit, missing roots, registry mode, JSON output and that the inventory only reads. `Test-GeneratedComponentContracts.ps1` covers registering generated code as unreviewed, fail-closed rejection of a blank purpose, a missing source or an unknown component, the parse/search/register/gate action set and that the wrappers never run generated code or shell strings. `Test-EnvironmentContracts.ps1` covers the environment report schema and tool list, that it leaves PATH and files untouched, and that the UTF-8 helper writes without a byte-order mark. Each excluded folder was checked by removing it from the inventory and seeing the test fail. No runtime behavior changes.
+
 ## 0.9.0-beta.8 - 2026-11-30
 
 - Merge the 13 template language documentation skills (bash, batch, cmd, csharp, css, html, javascript, json, lua, python, typescript, xml, yaml) into one `language-docs` skill with the language as its parameter. A single description names every language, so 12 near-identical trigger descriptions leave the context. Each language keeps its scope, typical request, `references/<language>.md` notes (byte-identical) and icon. `assets/language-docs-consolidation.json` records each former skill, and `Tests/Test-LanguageDocsContracts.ps1` proves the scopes, prompts, notes, icons and catalog routing survived and that no skill still names a removed one. `powershell-docs`, `sql-docs`, `toc-docs`, `microsoft-dism-docs`, `microsoft-update-docs` and `ollama-docs` have their own content and stay separate.
